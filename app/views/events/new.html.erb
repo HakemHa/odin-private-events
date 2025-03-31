@@ -1,0 +1,21 @@
+<h1>Create Event</h1>
+
+<%= form_with scope: :event, url: "/events/create", method: :post do |f| %>
+    <% if @new_event.errors.any? %>
+        <div>
+            <h2><%= pluralize(@new_event.errors.count, "error") %> ocurred:</h2>
+            <ul>
+                <% @new_event.errors.full_messages.each do |msg| %>
+                    <li><%= msg %></li>
+                <% end %>
+            </ul>
+        </div>
+    <% end %>
+    <%= f.label :name, "Name" %>
+    <%= f.text_field :name, placeholder: "Beach Party" %><br>
+    <%= f.label :date, "Date" %>
+    <%= f.datetime_select :date, placeholder: "04/06/2025" %><br>
+    <%= f.label :location, "Location" %>
+    <%= f.text_field :location, placeholder: "Tel-Aviv" %><br>
+    <%= f.submit %>
+<% end %>

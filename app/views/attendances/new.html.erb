@@ -1,0 +1,37 @@
+<h1><%= Event.find(params[:id]).name %> joined guests:</h1>
+<ul>
+    <% @event_attendees.each do |attendee| %>
+    <li><%= link_to attendee.email, "/users/show/" + attendee.id.to_s %></li>
+    <% end %>
+</ul>
+
+<h1>Join Event</h1>
+<% unless @event_attendees.exists?(current_user.id) %>
+    <%= form_with scope: :attendance, url: @create_link, method: :post do |f| %>
+        <% if @new_attendance.errors.any? %>
+            <div>
+                <h2><%= pluralize(@new_attendance.errors.count, "error") %> ocurred:</h2>
+                <ul>
+                    <% @new_attendance.errors.full_messages.each do |msg| %>
+                        <li><%= msg %></li>
+                    <% end %>
+                </ul>
+            </div>
+        <% end %>
+        <%= f.submit "Join Event" %>
+    <% end %>
+<% else %>
+    <%= form_with scope: :attendance, url: @destroy_link, method: :post do |f| %>
+        <% if @new_attendance.errors.any? %>
+            <div>
+                <h2><%= pluralize(@new_attendance.errors.count, "error") %> ocurred:</h2>
+                <ul>
+                    <% @new_attendance.errors.full_messages.each do |msg| %>
+                        <li><%= msg %></li>
+                    <% end %>
+                </ul>
+            </div>
+        <% end %>
+        <%= f.submit "Leave Event" %>
+    <% end %>
+<% end %>

@@ -1,0 +1,32 @@
+<h1>Events</h1>
+<ol>
+    <li>Upcoming events</li>
+    <p>
+        <ul>
+            <% @events.upcoming.each do |event| %>
+            <% event_description = [event.name, event.date, event.location] %>
+                <li>
+                    <%= link_to event_description, events_new_path + "/" + event.id.to_s %>
+                </li>
+            <% end %>
+        </ul>
+    </p>
+    <li>Past events</li>
+        <p>
+            <ul>
+                <% @events.past.each do |event| %>
+                <% event_description = [event.name, event.date, event.location] %>
+                <li>
+                    <%= link_to event_description, events_new_path + "/" + event.id.to_s %>
+                </li>
+                <% end %>
+            </ul>
+        </p>
+</ol>
+
+<% if user_signed_in? %>
+<%= link_to "Create new event", events_new_path %>
+<%= button_to "Sign Out", destroy_user_session_path, :method => :delete %>
+<% else %>
+<%= button_to "Sign In", new_user_session_path, :method => :get %>
+<% end %>
